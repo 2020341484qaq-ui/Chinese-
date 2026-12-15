@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>華語學習工具箱</title><link rel="stylesheet" href="style.css"></head>
+<body><header><h1>華語學習工具箱</h1><p>給華語學習者 / 華語教師專用 · 五合一工具</p>
+<nav id="tabs">
+<button data-t="1" class="on">1 生詞簡報提示詞</button>
+<button data-t="2">2 語法點簡報提示詞</button>
+<button data-t="3">3 生詞示意圖 / 影片</button>
+<button data-t="4">4 教材比對資料庫</button>
+<button data-t="5">5 Information Gap 工作單</button>
+</nav></header><main>
+<section id="p1" class="panel show"><h2>1. 生詞簡報製作提示詞產生器</h2><p class="tip">填完按生成，就會產出可直接貼給 AI 做 PPT 的提示詞。</p>
+<div class="grid"><label>生詞（用逗號分隔）<input id="t1words" value="買, 便宜, 貴, 多少錢"></label>
+<label>程度<select id="t1level"><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select></label>
+<label>對象<input id="t1who" value="零基礎美國青少年"></label>
+<label>教學目標<input id="t1goal" value="會用生詞問價錢、比價錢"></label>
+<label>頁數<input id="t1pages" value="8" type="number"></label>
+<label>風格<select id="t1style"><option>可愛</option><option>簡潔</option><option>商務</option></select></label></div>
+<button onclick="gen1()">生成提示詞</button><button class="ghost" onclick="copyOut('o1')">複製提示詞</button><pre id="o1" class="out"></pre></section>
+<section id="p2" class="panel"><h2>2. 語法點簡報製作提示詞產生器</h2><p class="tip">填語法點、常見錯誤，生成講解 + 對比 + 練習的 PPT 提示詞。</p>
+<div class="grid"><label>語法點<input id="t2g" value="比 … 更 …"></label><label>程度<select id="t2level"><option>A1</option><option selected>A2</option><option>B1</option><option>B2</option></select></label>
+<label>學生母語<input id="t2lang" value="英文"></label><label>常見錯誤<input id="t2err" value="把「更」放錯位置、忘了用「比」"></label><label>頁數<input id="t2pages" value="10" type="number"></label></div>
+<button onclick="gen2()">生成提示詞</button><button class="ghost" onclick="copyOut('o2')">複製提示詞</button><pre id="o2" class="out"></pre></section>
+<section id="p3" class="panel"><h2>3. 生詞示意表徵圖 / 影片產生器</h2><p class="tip">這裡產出的是「提示詞」，複製後貼到 Midjourney / DALL-E / 即夢 / 可靈等圖片或影片工具使用。</p>
+<div class="grid"><label>生詞<input id="t3w" value="便宜"></label><label>詞性<select id="t3pos"><option>形容詞</option><option>動詞</option><option>名詞</option><option>量詞</option></select></label>
+<label>想表達的意思<input id="t3mean" value="價錢很低、很划算"></label><label>場景<input id="t3scene" value="夜市買衣服、老闆和學生討價還價"></label>
+<label>風格<select id="t3style"><option>插畫</option><option>照片感</option><option>扁平</option><option>手繪</option></select></label></div>
+<button onclick="gen3()">生成圖片 + 影片提示詞</button><button class="ghost" onclick="copyOut('o3')">複製全部</button><pre id="o3" class="out"></pre></section>
+<section id="p4" class="panel"><h2>4. 教材比對資料庫（國教院等級比對）</h2><p class="tip">搜尋詞彙即篩選。正式分級以國教院公告為準，此表為教學參考。</p>
+<div class="row"><input id="q4" placeholder="搜尋：例如 買 / 了 / 把字句" oninput="render4()"><select id="f4" onchange="render4()"><option value="">全部等級</option><option>A1</option><option>A2</option><option>B1</option><option>B2</option></select>
+<select id="f4b" onchange="render4()"><option value="">全部教材</option><option>當代中文課程</option><option>實用視聽華語</option><option>時代華語</option></select></div>
+<table><thead><tr><th>詞彙 / 語法</th><th>國教院等級</th><th>八千詞等級</th><th>TOCFL</th><th>出現教材</th><th>備註</th></tr></thead><tbody id="tb4"></tbody></table>
+<div class="links"><a href="https://www.naer.edu.tw/" target="_blank">國家教育研究院</a><a href="https://tocfl.edu.tw/" target="_blank">TOCFL 華語文能力測驗</a><a href="https://www.sc-top.org.tw/" target="_blank">華語八千詞表相關資源</a></div>
+<p class="tip">要新增詞彙：打開 data.js，在 DATA 陣列加一行即可。</p></section>
+<section id="p5" class="panel"><h2>5. Information Gap（資訊差）工作單產生器</h2><p class="tip">生成 A 卷 / B 卷，兩人資訊不同，必須互相問答才能完成。</p>
+<div class="grid"><label>主題<input id="t5topic" value="找房子"></label><label>程度<select id="t5level"><option>A1</option><option selected>A2</option><option>B1</option></select></label>
+<label>目標生詞 / 語法<input id="t5vocab" value="多少錢、便宜、貴、房間、有沒有"></label><label>時間（分鐘）<input id="t5time" value="20" type="number"></label></div>
+<div class="row"><button onclick="showAB('A')">只看 A 卷</button><button onclick="showAB('B')">只看 B 卷</button><button onclick="showAB('ALL')">A + B 一起看</button><button onclick="gen5()">重新生成</button><button class="ghost" onclick="copyOut('o5')">複製工作單</button></div>
+<pre id="o5" class="out"></pre></section>
+</main><footer>華語學習工具箱 · 在 VS Code 用 Live Server 或直接開啟 index.html 即可使用</footer>
+<script src="data.js"></script><script src="app.js"></script></body></html>
